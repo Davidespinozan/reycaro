@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rey Caro - Artista Regional Mexicano | Contrataciones</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-light: #e8d48b;
+            --dark: #0a0a0a;
+            --dark-lighter: #1a1a1a;
+            --white: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--dark);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: url('https://res.cloudinary.com/dp9l5i19b/image/upload/v1772059153/354128267_278760667979636_5174133422903794136_n_ruipjc.jpg') center center / cover no-repeat;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(26,26,46,0.75) 50%, rgba(10,10,10,0.9) 100%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 60%, rgba(201, 168, 76, 0.1) 0%, transparent 60%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 40px rgba(201, 168, 76, 0.3);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #a07c2e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-genre {
+            font-size: 1.1rem;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--gold) 0%, #a07c2e 100%);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 168, 76, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Divider */
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+        }
+
+        /* Section styling */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 4rem;
+        }
+
+        /* About */
+        .about {
+            background: var(--dark-lighter);
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            text-align: left;
+        }
+
+        .about-image {
+            flex-shrink: 0;
+            width: 280px;
+            height: 350px;
+            border-radius: 16px;
+            object-fit: cover;
+            border: 2px solid rgba(201, 168, 76, 0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-text-wrapper {
+            flex: 1;
+        }
+
+        .about-text-wrapper .section-title {
+            text-align: left;
+        }
+
+        .about-text-wrapper .divider {
+            margin: 0 0 2rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-image { width: 220px; height: 280px; }
+            .about-text-wrapper .section-title { text-align: center; }
+            .about-text-wrapper .divider { margin: 0 auto 2rem; }
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+        }
+
+        .about-text strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Services */
+        .services {
+            background: var(--dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #1a1a1a 0%, #111 100%);
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 168, 76, 0.4);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Events types */
+        .events {
+            background: var(--dark-lighter);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .event-type {
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .event-type:hover {
+            border-color: var(--gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        .event-type .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .event-type h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-type p {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Social Proof */
+        .social-proof {
+            background: var(--dark);
+            text-align: center;
+        }
+
+        .followers-highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .followers-label {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            border-radius: 50px;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--dark);
+            border-color: var(--gold);
+        }
+
+        /* Contact / CTA */
+        .contact {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0a0a0a 100%);
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .contact-btn.primary {
+            background: linear-gradient(135deg, var(--gold), #a07c2e);
+            color: var(--dark);
+        }
+
+        .contact-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 168, 76, 0.3);
+        }
+
+        .contact-btn.secondary {
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            background: transparent;
+        }
+
+        .contact-btn.secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        footer span {
+            color: var(--gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-stats { gap: 1.5rem; }
+            .stat-number { font-size: 1.6rem; }
+            section { padding: 4rem 1.5rem; }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://res.cloudinary.com/dp9l5i19b/image/upload/v1772059153/354128267_278760667979636_5174133422903794136_n_ruipjc.jpg" alt="Rey Caro" class="hero-avatar">
+            <div class="hero-badge">Artista Regional Mexicano</div>
+            <h1 class="hero-name">Rey Caro</h1>
+            <p class="hero-subtitle">Cantante & Compositor</p>
+            <p class="hero-genre">
+                La voz que conquista escenarios en
+                <img src="https://res.cloudinary.com/dona0k7rk/image/upload/v1772054899/4_hpgxla.png" alt="Mexico" style="height:22px;vertical-align:middle;margin:0 4px;">
+                Mexico y
+                <img src="https://res.cloudinary.com/dona0k7rk/image/upload/v1772054984/USA_hslxug.png" alt="USA" style="height:22px;vertical-align:middle;margin:0 4px;">
+                Estados Unidos
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">920K</div>
+                    <div class="stat-label">Seguidores</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">233</div>
+                    <div class="stat-label">Publicaciones</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Anos de Trayectoria</div>
+                </div>
+            </div>
+            <a href="#contacto" class="cta-button">Contratar Ahora</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about">
+        <div class="about-content fade-in">
+            <img src="https://res.cloudinary.com/dp9l5i19b/image/upload/v1772059153/354128267_278760667979636_5174133422903794136_n_ruipjc.jpg" alt="Rey Caro" class="about-image">
+            <div class="about-text-wrapper">
+                <div class="section-title">Sobre Rey Caro</div>
+                <div class="divider"></div>
+                <p class="about-text">
+                    <strong>Rey Caro</strong> es un destacado cantante y compositor dentro del genero de la
+                    <strong>musica regional mexicana</strong>. Con una presencia imponente en el escenario y
+                    una voz que transmite la autenticidad del genero, Rey Caro ha conquistado corazones tanto
+                    en <strong>Mexico</strong> como en <strong>Estados Unidos</strong>. Su estilo unico fusiona
+                    la tradicion con la energia moderna, creando experiencias musicales inolvidables en cada
+                    presentacion. Con mas de <strong>920 mil seguidores</strong> en redes sociales, su
+                    influencia y popularidad siguen en constante crecimiento.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+        <h2 class="section-title fade-in">Servicios</h2>
+        <p class="section-subtitle fade-in">Lo que Rey Caro puede llevar a tu evento</p>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-icon">&#127908;</div>
+                <h3>Presentaciones en Vivo</h3>
+                <p>Shows en vivo con toda la energia y pasion del regional mexicano. Repertorio completo con sus exitos y covers clasicos del genero.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">&#127926;</div>
+                <h3>Composicion Musical</h3>
+                <p>Canciones originales escritas a la medida. Ya sea para un proyecto discografico o una cancion personalizada para tu evento especial.</p>
+            </div>
+            <div class="service-card fade-in">
+                <div class="service-icon">&#127775;</div>
+                <h3>Eventos Especiales</h3>
+                <p>Disponible para fiestas, rodeos, ferias, quinceañeras, bodas y eventos corporativos. Presencia que eleva cualquier celebracion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Types -->
+    <section class="events">
+        <h2 class="section-title fade-in">Tipos de Eventos</h2>
+        <p class="section-subtitle fade-in">Perfecto para cada ocasion</p>
+        <div class="events-grid">
+            <div class="event-type fade-in">
+                <div class="icon">&#127870;</div>
+                <h4>Fiestas Privadas</h4>
+                <p>Cumpleanos, aniversarios y reuniones</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#128141;</div>
+                <h4>Bodas</h4>
+                <p>El complemento perfecto para tu dia</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#127914;</div>
+                <h4>Rodeos & Jaripeos</h4>
+                <p>Ambiente autentico regional</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#127906;</div>
+                <h4>Ferias & Festivales</h4>
+                <p>Shows de gran escala</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#127878;</div>
+                <h4>Quinceañeras</h4>
+                <p>Celebraciones memorables</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#128188;</div>
+                <h4>Corporativos</h4>
+                <p>Eventos empresariales y galas</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#127880;</div>
+                <h4>Fiestas Patrias</h4>
+                <p>El Grito y celebraciones nacionales</p>
+            </div>
+            <div class="event-type fade-in">
+                <div class="icon">&#127897;</div>
+                <h4>Conciertos</h4>
+                <p>Presentaciones en plazas y venues</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="fade-in">
+            <div class="followers-highlight">920,000+</div>
+            <div class="followers-label">seguidores en redes sociales</div>
+        </div>
+        <div class="social-links fade-in">
+            <a href="https://www.instagram.com/reycaro.official/" target="_blank" class="social-link">
+                &#128247; Instagram
+            </a>
+            <a href="https://youtu.be/ZGl3QfNxRIU" target="_blank" class="social-link">
+                &#127909; YouTube
+            </a>
+            <a href="#" class="social-link">
+                &#128266; Facebook
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact" id="contacto">
+        <div class="contact-inner fade-in">
+            <h2>Lleva a <span style="color: var(--gold)">Rey Caro</span><br>a tu Proximo Evento</h2>
+            <p>Disponible para contrataciones en
+                <img src="https://res.cloudinary.com/dona0k7rk/image/upload/v1772054899/4_hpgxla.png" alt="Mexico" style="height:20px;vertical-align:middle;margin:0 3px;">
+                Mexico y
+                <img src="https://res.cloudinary.com/dona0k7rk/image/upload/v1772054984/USA_hslxug.png" alt="USA" style="height:20px;vertical-align:middle;margin:0 3px;">
+                Estados Unidos. Contacta al equipo de management para cotizaciones y disponibilidad.</p>
+            <div class="contact-methods">
+                <a href="https://www.instagram.com/reycaro.official/" target="_blank" class="contact-btn primary">Contactar via Instagram</a>
+                <a href="https://www.facebook.com" target="_blank" class="contact-btn secondary">Facebook</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span>Rey Caro</span> &mdash; Artista Regional Mexicano. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+</body>
+</html>
